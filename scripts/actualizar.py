@@ -153,6 +153,7 @@ def obtener_partidos_liga(codigo_liga, nombre_liga):
         partidos_salida.append({
             "liga": codigo_liga,
             "liga_nombre": nombre_liga,
+            "fecha_utc": match.get("utcDate", ""),
             "local": local,
             "visitante": visitante,
             "lambda_local": lam_l,
