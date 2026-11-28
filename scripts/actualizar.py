@@ -1,12 +1,20 @@
 import json
 import math
 import os
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
 TOKEN = os.environ.get("FOOTBALL_DATA_TOKEN", "").strip()
-URL_FINISHED = "https://api.football-data.org/v4/competitions/PL/matches?status=FINISHED"
-URL_SCHEDULED = "https://api.football-data.org/v4/competitions/PL/matches?status=SCHEDULED"
+
+LIGAS = {
+    "PL": "Premier League",
+    "PD": "LaLiga",
+    "BL1": "Bundesliga",
+    "SA": "Serie A",
+    "FL1": "Ligue 1",
+}
 
 
 def poisson_pmf(k, lam):
@@ -106,20 +114,27 @@ def estimar_lambdas(local, visitante, stats):
     return round(lam_local, 2), round(lam_visitante, 2)
 
 
-def construir_predicciones():
-    data_fin = consultar_api(URL_FINISHED)
-    data_sch = consultar_api(URL_SCHEDULED)
+def obtener_partidos_liga(codigo_liga, nombre_liga):
+    url_fin = f"https://api.football-data.org/v4/competitions/{codigo_liga}/matches?status=FINISHED"
+    url_sch = f"https://api.football-data.org/v4/competitions/{codigo_liga}/matches?status=SCHEDULED"
+
+    data_fin = consultar_api(url_fin)
+    time.sleep(1.5)
+    data_sch = consultar_api(url_sch)
+    time.sleep(1.5)
 
     stats = calcular_estadisticas_equipos(data_fin.get("matches", []))
     partidos_salida = []
 
-    for match in data_sch.get("matches", [])[:15]:
+    for match in data_sch.get("matches", [])[:10]:
         local = match.get("homeTeam", {}).get("name", "Local")
         visitante = match.get("awayTeam", {}).get("name", "Visitante")
         lam_l, lam_v = estimar_lambdas(local, visitante, stats)
         p_loc, p_emp, p_vis = calcular_1x2(lam_l, lam_v)
 
         partidos_salida.append({
+            "liga": codigo_liga,
+            "liga_nombre": nombre_liga,
             "local": local,
             "visitante": visitante,
             "lambda_local": lam_l,
@@ -130,6 +145,17 @@ def construir_predicciones():
         })
 
     return partidos_salida
+
+
+def construir_predicciones():
+    todos_partidos = []
+    for codigo, nombre in LIGAS.items():
+        try:
+            partidos = obtener_partidos_liga(codigo, nombre)
+            todos_partidos.extend(partidos)
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+            print(f"Aviso en liga {codigo}: {e}")
+    return todos_partidos
 
 
 def main():
