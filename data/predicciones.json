@@ -1,19 +1,140 @@
 {
-  "actualizado": "2026-11-28 10:00",
+  "actualizado": "2026-11-28 17:01 UTC",
   "partidos": [
     {
-      "local": "Arsenal",
-      "visitante": "Chelsea",
-      "prob_local": 52.4,
-      "prob_empate": 24.8,
-      "prob_visitante": 22.8
+      "local": "Ipswich Town FC",
+      "visitante": "Aston Villa FC",
+      "lambda_local": 1.51,
+      "lambda_visitante": 1.87,
+      "prob_local": 31.4,
+      "prob_empate": 22.4,
+      "prob_visitante": 46.2
     },
     {
-      "local": "Real Madrid",
-      "visitante": "Atlético Madrid",
-      "prob_local": 48.1,
-      "prob_empate": 27.5,
-      "prob_visitante": 24.4
+      "local": "Everton FC",
+      "visitante": "Liverpool FC",
+      "lambda_local": 0.8,
+      "lambda_visitante": 1.67,
+      "prob_local": 17.8,
+      "prob_empate": 24.2,
+      "prob_visitante": 58.0
+    },
+    {
+      "local": "Fulham FC",
+      "visitante": "AFC Bournemouth",
+      "lambda_local": 1.76,
+      "lambda_visitante": 2.41,
+      "prob_local": 28.4,
+      "prob_empate": 19.6,
+      "prob_visitante": 52.0
+    },
+    {
+      "local": "Brighton & Hove Albion FC",
+      "visitante": "Newcastle United FC",
+      "lambda_local": 3.39,
+      "lambda_visitante": 0.23,
+      "prob_local": 93.4,
+      "prob_empate": 5.5,
+      "prob_visitante": 1.0
+    },
+    {
+      "local": "Sunderland AFC",
+      "visitante": "Tottenham Hotspur FC",
+      "lambda_local": 0.25,
+      "lambda_visitante": 0.4,
+      "prob_local": 15.5,
+      "prob_empate": 57.6,
+      "prob_visitante": 26.9
+    },
+    {
+      "local": "Crystal Palace FC",
+      "visitante": "Hull City AFC",
+      "lambda_local": 1.05,
+      "lambda_visitante": 1.74,
+      "prob_local": 22.8,
+      "prob_empate": 23.7,
+      "prob_visitante": 53.4
+    },
+    {
+      "local": "Arsenal FC",
+      "visitante": "Manchester City FC",
+      "lambda_local": 1.51,
+      "lambda_visitante": 0.67,
+      "prob_local": 57.5,
+      "prob_empate": 26.0,
+      "prob_visitante": 16.5
+    },
+    {
+      "local": "Coventry City FC",
+      "visitante": "Ipswich Town FC",
+      "lambda_local": 2.62,
+      "lambda_visitante": 2.3,
+      "prob_local": 45.9,
+      "prob_empate": 18.8,
+      "prob_visitante": 35.3
+    },
+    {
+      "local": "Liverpool FC",
+      "visitante": "Sunderland AFC",
+      "lambda_local": 1.81,
+      "lambda_visitante": 0.84,
+      "prob_local": 60.2,
+      "prob_empate": 22.7,
+      "prob_visitante": 17.1
+    },
+    {
+      "local": "Hull City AFC",
+      "visitante": "Nottingham Forest FC",
+      "lambda_local": 1.73,
+      "lambda_visitante": 0.7,
+      "prob_local": 62.1,
+      "prob_empate": 23.2,
+      "prob_visitante": 14.7
+    },
+    {
+      "local": "Chelsea FC",
+      "visitante": "Crystal Palace FC",
+      "lambda_local": 3.42,
+      "lambda_visitante": 1.4,
+      "prob_local": 74.2,
+      "prob_empate": 13.5,
+      "prob_visitante": 12.4
+    },
+    {
+      "local": "Manchester City FC",
+      "visitante": "Leeds United FC",
+      "lambda_local": 1.26,
+      "lambda_visitante": 1.3,
+      "prob_local": 35.7,
+      "prob_empate": 26.6,
+      "prob_visitante": 37.6
+    },
+    {
+      "local": "Aston Villa FC",
+      "visitante": "Everton FC",
+      "lambda_local": 0.94,
+      "lambda_visitante": 0.65,
+      "prob_local": 40.8,
+      "prob_empate": 34.9,
+      "prob_visitante": 24.3
+    },
+    {
+      "local": "Brentford FC",
+      "visitante": "Arsenal FC",
+      "lambda_local": 1.22,
+      "lambda_visitante": 0.49,
+      "prob_local": 54.5,
+      "prob_empate": 30.6,
+      "prob_visitante": 14.9
+    },
+    {
+      "local": "Newcastle United FC",
+      "visitante": "Manchester United FC",
+      "lambda_local": 1.67,
+      "lambda_visitante": 0.84,
+      "prob_local": 57.0,
+      "prob_empate": 24.2,
+      "prob_visitante": 18.8
     }
   ]
 }
