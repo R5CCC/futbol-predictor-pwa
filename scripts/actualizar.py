@@ -21,27 +21,45 @@ def poisson_pmf(k, lam):
     return (math.pow(lam, k) * math.exp(-lam)) / math.factorial(k)
 
 
-def calcular_1x2(lam_h, lam_a, max_goles=6):
+def calcular_mercados(lam_h, lam_a, max_goles=6):
     p_home = 0.0
     p_draw = 0.0
     p_away = 0.0
+    p_over_25 = 0.0
+    p_btts_yes = 0.0
+
     for h in range(max_goles + 1):
         ph = poisson_pmf(h, lam_h)
         for a in range(max_goles + 1):
             pa = poisson_pmf(a, lam_a)
             p = ph * pa
+
             if h > a:
                 p_home += p
             elif h == a:
                 p_draw += p
             else:
                 p_away += p
+
+            if (h + a) >= 3:
+                p_over_25 += p
+
+            if h >= 1 and a >= 1:
+                p_btts_yes += p
+
     total = p_home + p_draw + p_away or 1.0
-    return (
-        round((p_home / total) * 100, 1),
-        round((p_draw / total) * 100, 1),
-        round((p_away / total) * 100, 1),
-    )
+    over_25 = round((p_over_25 / total) * 100, 1)
+    btts_yes = round((p_btts_yes / total) * 100, 1)
+
+    return {
+        "prob_local": round((p_home / total) * 100, 1),
+        "prob_empate": round((p_draw / total) * 100, 1),
+        "prob_visitante": round((p_away / total) * 100, 1),
+        "over_25": over_25,
+        "under_25": round(100.0 - over_25, 1),
+        "btts_si": btts_yes,
+        "btts_no": round(100.0 - btts_yes, 1),
+    }
 
 
 def consultar_api(url):
@@ -130,7 +148,7 @@ def obtener_partidos_liga(codigo_liga, nombre_liga):
         local = match.get("homeTeam", {}).get("name", "Local")
         visitante = match.get("awayTeam", {}).get("name", "Visitante")
         lam_l, lam_v = estimar_lambdas(local, visitante, stats)
-        p_loc, p_emp, p_vis = calcular_1x2(lam_l, lam_v)
+        mercados = calcular_mercados(lam_l, lam_v)
 
         partidos_salida.append({
             "liga": codigo_liga,
@@ -139,9 +157,7 @@ def obtener_partidos_liga(codigo_liga, nombre_liga):
             "visitante": visitante,
             "lambda_local": lam_l,
             "lambda_visitante": lam_v,
-            "prob_local": p_loc,
-            "prob_empate": p_emp,
-            "prob_visitante": p_vis,
+            **mercados,
         })
 
     return partidos_salida
@@ -171,4 +187,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
