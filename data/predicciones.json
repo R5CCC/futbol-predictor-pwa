@@ -1,0 +1,19 @@
+{
+  "actualizado": "2026-11-28 10:00",
+  "partidos": [
+    {
+      "local": "Arsenal",
+      "visitante": "Chelsea",
+      "prob_local": 52.4,
+      "prob_empate": 24.8,
+      "prob_visitante": 22.8
+    },
+    {
+      "local": "Real Madrid",
+      "visitante": "Atlético Madrid",
+      "prob_local": 48.1,
+      "prob_empate": 27.5,
+      "prob_visitante": 24.4
+    }
+  ]
+}
