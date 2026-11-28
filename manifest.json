@@ -1,1 +1,11 @@
+{
+  "name": "Predictor de Fútbol PWA",
+  "short_name": "FutbolPWA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Herramienta PWA de predicción de partidos de fútbol basada en distribución de Poisson.",
+  "icons": []
+}
 
