@@ -19,6 +19,7 @@
     .stat { background: #0f172a; padding: 10px; border-radius: 8px; }
     .stat strong { display: block; font-size: 1.2rem; color: #4ade80; }
     .muted { color: #94a3b8; font-size: 0.85rem; }
+    .liga-tag { display: inline-block; background: #334155; color: #e2e8f0; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; }
     .lambda-badge { display: inline-block; margin-top: 4px; color: #38bdf8; font-size: 0.85rem; }
     .partido-item { border-bottom: 1px solid #334155; padding: 12px 0; }
     .partido-item:last-child { border-bottom: none; }
@@ -48,10 +49,18 @@
   <div class="card">
     <h2>Partidos Sincronizados</h2>
     <p id="estadoSync" class="muted">Buscando data/predicciones.json...</p>
-    <div id="listaPartidos"></div>
+
+    <label for="filtroLiga">Filtrar por liga</label>
+    <select id="filtroLiga">
+      <option value="TODAS">Todas las ligas</option>
+    </select>
+
+    <div id="listaPartidos" style="margin-top: 12px;"></div>
   </div>
 
   <script>
+    let partidosCargados = [];
+
     function factorial(n) {
       let res = 1;
       for (let i = 2; i <= n; i++) res *= i;
@@ -111,43 +120,90 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function poblarFiltroLigas(partidos) {
+      const select = document.getElementById("filtroLiga");
+      const valorActual = select.value;
+      const mapaLigas = new Map();
+
+      partidos.forEach(p => {
+        if (p.liga) {
+          mapaLigas.set(p.liga, p.liga_nombre || p.liga);
+        }
+      });
+
+      select.innerHTML = `<option value="TODAS">Todas las ligas</option>`;
+      mapaLigas.forEach((nombre, codigo) => {
+        const opt = document.createElement("option");
+        opt.value = codigo;
+        opt.textContent = `${nombre} (${codigo})`;
+        select.appendChild(opt);
+      });
+
+      if ([...select.options].some(o => o.value === valorActual)) {
+        select.value = valorActual;
+      }
+    }
+
+    function renderizarPartidos() {
+      const contenedor = document.getElementById("listaPartidos");
+      const ligaSeleccionada = document.getElementById("filtroLiga").value;
+
+      const filtrados = ligaSeleccionada === "TODAS"
+        ? partidosCargados
+        : partidosCargados.filter(p => p.liga === ligaSeleccionada);
+
+      contenedor.innerHTML = "";
+
+      if (filtrados.length === 0) {
+        contenedor.innerHTML = `<p class="muted">No hay partidos programados para este filtro.</p>`;
+        return;
+      }
+
+      filtrados.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "partido-item";
+
+        const etiquetaLiga = p.liga
+          ? `<span class="liga-tag">${p.liga_nombre || p.liga}</span><br>`
+          : "";
+
+        const tieneLambdas = typeof p.lambda_local === "number" && typeof p.lambda_visitante === "number";
+        const textoLambdas = tieneLambdas
+          ? `<div class="lambda-badge">Goles esperados: Local ${p.lambda_local.toFixed(2)} - ${p.lambda_visitante.toFixed(2)} Visitante</div>`
+          : "";
+
+        const botonSimular = tieneLambdas
+          ? `<button type="button" class="btn-mini" onclick="cargarEnSimulador(${p.lambda_local}, ${p.lambda_visitante})">Simular en calculadora</button>`
+          : "";
+
+        div.innerHTML = `
+          ${etiquetaLiga}
+          <strong>${p.local} vs ${p.visitante}</strong><br>
+          <span class="muted">1: ${p.prob_local}% | X: ${p.prob_empate}% | 2: ${p.prob_visitante}%</span>
+          ${textoLambdas}
+          ${botonSimular}
+        `;
+        contenedor.appendChild(div);
+      });
+    }
+
     async function cargarPrediccionesJSON() {
       const estado = document.getElementById("estadoSync");
-      const contenedor = document.getElementById("listaPartidos");
       try {
         const resp = await fetch("data/predicciones.json?t=" + Date.now());
         if (!resp.ok) throw new Error("Archivo aún no creado");
         const data = await resp.json();
         estado.textContent = `Actualizado: ${data.actualizado || "Sin fecha"}`;
-        contenedor.innerHTML = "";
-
-        (data.partidos || []).forEach(p => {
-          const div = document.createElement("div");
-          div.className = "partido-item";
-
-          const tieneLambdas = typeof p.lambda_local === "number" && typeof p.lambda_visitante === "number";
-          const textoLambdas = tieneLambdas
-            ? `<div class="lambda-badge">Goles esperados: Local ${p.lambda_local.toFixed(2)} - ${p.lambda_visitante.toFixed(2)} Visitante</div>`
-            : "";
-
-          const botonSimular = tieneLambdas
-            ? `<button type="button" class="btn-mini" onclick="cargarEnSimulador(${p.lambda_local}, ${p.lambda_visitante})">Simular en calculadora</button>`
-            : "";
-
-          div.innerHTML = `
-            <strong>${p.local} vs ${p.visitante}</strong><br>
-            <span class="muted">1: ${p.prob_local}% | X: ${p.prob_empate}% | 2: ${p.prob_visitante}%</span>
-            ${textoLambdas}
-            ${botonSimular}
-          `;
-          contenedor.appendChild(div);
-        });
+        partidosCargados = Array.isArray(data.partidos) ? data.partidos : [];
+        poblarFiltroLigas(partidosCargados);
+        renderizarPartidos();
       } catch (e) {
         estado.textContent = "Aún no hay partidos en data/predicciones.json (usa el simulador superior por ahora).";
       }
     }
 
     document.getElementById("btnCalcular").addEventListener("click", actualizarSimulador);
+    document.getElementById("filtroLiga").addEventListener("change", renderizarPartidos);
     actualizarSimulador();
     cargarPrediccionesJSON();
 
@@ -157,4 +213,3 @@
   </script>
 </body>
 </html>
-
