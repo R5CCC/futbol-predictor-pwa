@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-08 17:55 UTC",
+  "actualizado": "2026-12-09 20:18 UTC",
   "partidos": [
     {
       "liga": "PL",
@@ -164,22 +164,6 @@
     {
       "liga": "PD",
       "liga_nombre": "LaLiga",
-      "fecha_utc": "2026-12-09T19:00:00Z",
-      "local": "Rayo Vallecano de Madrid",
-      "visitante": "Athletic Club",
-      "lambda_local": 1.45,
-      "lambda_visitante": 1.22,
-      "prob_local": 42.4,
-      "prob_empate": 25.8,
-      "prob_visitante": 31.8,
-      "over_25": 49.8,
-      "under_25": 50.2,
-      "btts_si": 53.9,
-      "btts_no": 46.1
-    },
-    {
-      "liga": "PD",
-      "liga_nombre": "LaLiga",
       "fecha_utc": "2026-12-11T20:00:00Z",
       "local": "Elche CF",
       "visitante": "Sevilla FC",
@@ -320,6 +304,22 @@
       "under_25": 10.1,
       "btts_si": 49.4,
       "btts_no": 50.6
+    },
+    {
+      "liga": "PD",
+      "liga_nombre": "LaLiga",
+      "fecha_utc": "2026-12-14T20:00:00Z",
+      "local": "RCD Espanyol de Barcelona",
+      "visitante": "RC Celta de Vigo",
+      "lambda_local": 0.75,
+      "lambda_visitante": 0.3,
+      "prob_local": 43.1,
+      "prob_empate": 43.3,
+      "prob_visitante": 13.6,
+      "over_25": 9.0,
+      "under_25": 91.0,
+      "btts_si": 13.7,
+      "btts_no": 86.3
     },
     {
       "liga": "BL1",
